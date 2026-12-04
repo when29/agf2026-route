@@ -122,9 +122,14 @@ main{padding:6px 14px 0;max-width:720px;margin:0 auto}
 .locrow{display:flex;gap:10px;align-items:center;font-size:13.5px;line-height:1.4}
 .ldot{width:12px;height:12px;border-radius:50%;background:var(--mute);flex:0 0 auto}
 .ldot.live{background:var(--sky);box-shadow:0 0 0 5px #6fd3ff33}.ldot.man{background:var(--amber);box-shadow:0 0 0 5px #ffc65c33}
-.locbtns{display:flex;gap:8px;margin-top:12px}
-.locbtns button{flex:1;border:0;border-radius:14px;padding:12px 8px;background:#0b0e2b;color:var(--ivory);font-size:14px;font-weight:800;border:1px solid var(--line)}
-.locbtns button.on{background:var(--sky);color:var(--ink);border-color:var(--sky)}
+.locbearing{margin:9px 0 0 22px;font-size:13px;color:var(--sky);font-weight:800;font-variant-numeric:tabular-nums}
+.locbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.locbtns button{flex:1;min-height:44px;border-radius:14px;padding:10px 9px;background:#0b0e2b;color:var(--ivory);font-size:13px;font-weight:800;border:1px solid var(--line)}
+.locbtns button[hidden]{display:none}
+.locbtns #btnGps:not(.on){background:var(--sky);color:var(--ink);border-color:var(--sky)}
+.locbtns button:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.locbtns #btnTap.on{border-color:var(--amber);color:var(--amber)}
+.locbtns .loc-extra{flex-basis:100%}
 .banner{display:none;position:sticky;top:100px;z-index:35;background:var(--lime);color:var(--ink);border-radius:18px;padding:12px 12px 12px 16px;font-weight:900;margin-bottom:12px;align-items:center;gap:10px;box-shadow:0 10px 24px #0008}
 .banner.show{display:flex}
 .banner span{flex:1;font-size:15px}
@@ -199,8 +204,9 @@ main{padding:6px 14px 0;max-width:720px;margin:0 auto}
       <div class="mapbar"><button data-z="+" aria-label="확대">+</button><button data-z="-" aria-label="축소">−</button><button data-z="me" aria-label="내 위치">◎</button></div>
     </div>
     <div class="loc">
-      <div class="locrow"><span class="ldot" id="locDot"></span><span id="locText">위치 준비 중…</span></div>
-      <div class="locbtns"><button id="btnGps">📡 GPS 켜기</button><button id="btnTap">👆 지도에 내 위치 찍기</button></div>
+      <div class="locrow"><span class="ldot" id="locDot" aria-hidden="true"></span><span id="locText">위치 준비 중…</span></div>
+      <p class="locbearing" id="bearingText">방향 센서 꺼짐</p>
+      <div class="locbtns"><button id="btnGps" aria-pressed="false">실시간 위치·방향 시작</button><button id="btnTap" aria-pressed="false">지도에서 위치 찍기</button><button id="btnUseGps" class="loc-extra" hidden>GPS 위치로 돌아가기</button><button id="btnAlign" class="loc-extra" hidden>찍은 지점을 GPS 기준점으로 저장</button></div>
     </div>
     <div id="detail"></div>
   </section>
@@ -246,21 +252,21 @@ var B={
    prep:['패스트 티켓 화면','신분 확인 수단'],
    planB:'입장이 늦어지면 니케 굿즈줄은 이미 QR로 바뀌었을 수 있음 → A17에서 QR 대기부터 등록.',
    fri:[['09:25','패스트 팔찌 교환 시작','good'],['09:30','패스트 입장','good'],['09:42','후기: 학산·대원·구글 줄 없이 통과','good']],ev:'com'},
- A17:{code:'A17',hall:'3홀',name:'니케',x:1110,y:300,type:['buy','qr'],
+ A17:{code:'A17',hall:'4홀',name:'니케',x:1110,y:300,type:['buy','qr'],
    goal:'오르골·도로롱 가습기 먼저, 그다음 일반 굿즈',
    how:['굿즈줄로 직행 — 금요일 패스트 입장 직후 대기번호 71번 후기','붐비면 줄이 QR 대기로 바뀜 → 등록했으면 기다리지 말고 다음 부스, 호출 오면 복귀','오르골 1인 2개(58,000원) · 일반 굿즈 옵션당 최대 5개','스탬프·룰렛은 40~50분 — 굿즈 끝나고 오후에'],
    tasks:['굿즈줄 서기 / QR 대기 등록','오르골(1인 2개)','도로롱 가습기','일반 굿즈','스탬프·룰렛(오후)|opt'],
    prep:['결제수단 2개 — 카드 단말 통신오류 후기','살 목록 캡처','SNS 인증글 미리 작성(안쪽은 인터넷 불안)'],
    planB:'굿즈줄이 닫히면(금 10:02) 15:20쯤 다시 와 보기 — 금요일 15:21에 "구매 희망자 들어오라"며 재개. 스탬프 굿즈(마리안 아크릴 등 3종 중 룰렛)로 전환도 가능.',
    fri:[['09:40','굿즈줄 → QR 대기 전환','warn'],['09:52','오르골·가습기 품절','bad'],['10:02','굿즈줄 종료','bad'],['11:22','굿즈 QR 마감','bad'],['12:01','스탬프 마감','bad'],['15:21','굿즈 구매 재개','good']],ev:'com'},
- A10:{code:'A10',hall:'4홀',name:'트릭컬',x:1287,y:505,type:['free'],
+ A10:{code:'A10',hall:'5홀',name:'트릭컬',x:1287,y:505,type:['free'],
    goal:'버터 백팩 (SNS 인증)',
    how:['오픈 직후엔 한산(금 후기)','SNS 인증 → 백팩 수령','백팩이 끝난 뒤 참여해도 우로롱 쿠션 추첨에 자동 응모'],
    tasks:['SNS 인증','버터 백팩 받기','쿠션 추첨 응모 확인|opt'],
    prep:['인증용 SNS 글 미리 써 두기'],
    planB:'백팩이 끝났으면 참여만 하고 쿠션 추첨(17시 발표)에 걸고 바로 이동.',
    fri:[['11:59','버터 백팩 소진(공식)','bad'],['17:00','우로롱 쿠션 추첨 발표','warn']],ev:'off'},
- D03:{code:'D03',hall:'4홀',name:'구글플레이',x:1297,y:728,type:['free'],
+ D03:{code:'D03',hall:'5홀',name:'구글플레이',x:1297,y:728,type:['free'],
    goal:'다이아 이상: 시간대 팔찌 → 물약 만들기 → 의자·가방, 피규어 추첨',
    how:['다이아 등급 인증하면 바로 시간대 팔찌를 줌(기준일 없음, 후기)','블랙다이아는 대기 없이 입장, 다이아는 줄','물약 만들기 하면 의자 + 가방(후기)','처음에 주는 키링 잃어버리지 말 것'],
    tasks:['등급 인증 → 시간대 팔찌','배정 시간에 체험','키링 챙기기','의자·가방 / 피규어 추첨'],
@@ -296,7 +302,7 @@ var B={
    prep:['SNS 글 미리'],
    planB:'랠리가 닫혔으면 웰컴키트만 받고 이동.',
    fri:[['10:57','랠리 일시 중지','warn'],['13:08','랠리 당일 종료','bad']],ev:'com'},
- B03:{code:'B03',hall:'2홀',name:'니벨 사인회',x:716,y:650,type:['fix'],
+ B03:{code:'B03',hall:'3홀',name:'니벨 사인회',x:716,y:650,type:['fix'],
    goal:'13:00 사인회 (고정 일정)',
    how:['12:50까지 도착','사인회 대상이 아니면 건너뛰기'],
    tasks:['12:50 도착','사인 받기'],prep:['사인 받을 물건·응모 확인'],
@@ -376,20 +382,22 @@ function route(p1,p2){
 }
 
 /* ================= 위경도 ↔ 배치도 =================
-   OSM way 264042512(한국국제전시장 1전시장) 윤곽으로 잡은 추정값.
-   '도착' 때 GPS가 잡혀 있으면 그 지점으로 스스로 보정. */
+   OSM way 264042512 건물 윤곽으로 맞춘 추정값.
+   지도를 직접 찍고 확인한 기준점만 보정에 사용한다. */
 var LAT0=37.66900,LNG0=126.74618,KX=111320*Math.cos(LAT0*Math.PI/180),KY=110540,S=0.19;
 var DEF_A={re:0.358/S,im:0.934/S},DEF_B={re:800,im:470};
 function local(lat,lng){return{re:(lng-LNG0)*KX,im:-(lat-LAT0)*KY}}
 function cmul(a,b){return{re:a.re*b.re-a.im*b.im,im:a.re*b.im+a.im*b.re}}
-var calib=store.get('calib',[]),TA=DEF_A,TB=DEF_B,calMode='배치도 맞춤: 추정값';
+var calib=store.get('mapAnchors',[]),TA=DEF_A,TB=DEF_B,calMode='배치도 기준 추정';
 function fit(){
-  TA=DEF_A;TB=DEF_B;calMode='배치도 맞춤: 추정값';if(!calib.length)return;
+  TA=DEF_A;TB=DEF_B;calMode='배치도 기준 추정';if(!calib.length)return;
   var ps=calib.map(function(c){return local(c.lat,c.lng)}),qs=calib.map(function(c){return{re:c.mx,im:c.my}});
   var n=ps.length,pm={re:0,im:0},qm={re:0,im:0};ps.forEach(function(p){pm.re+=p.re/n;pm.im+=p.im/n});qs.forEach(function(q){qm.re+=q.re/n;qm.im+=q.im/n});
   var A=DEF_A;
   if(n>=2){var num={re:0,im:0},den=0;for(var i=0;i<n;i++){var dp={re:ps[i].re-pm.re,im:ps[i].im-pm.im},dq={re:qs[i].re-qm.re,im:qs[i].im-qm.im};var t=cmul(dq,{re:dp.re,im:-dp.im});num.re+=t.re;num.im+=t.im;den+=dp.re*dp.re+dp.im*dp.im}
-    if(den>400){var cand={re:num.re/den,im:num.im/den},sc=1/Math.hypot(cand.re,cand.im);if(sc>0.1&&sc<0.4)A=cand}}
+    if(den>1200){var cand={re:num.re/den,im:num.im/den},sc=1/Math.hypot(cand.re,cand.im);
+      var ang=Math.atan2(cand.im,cand.re)-Math.atan2(DEF_A.im,DEF_A.re);
+      if(sc>.13&&sc<.27&&Math.abs(Math.atan2(Math.sin(ang),Math.cos(ang)))<.44)A=cand}}
   var ap=cmul(A,pm);TA=A;TB={re:qm.re-ap.re,im:qm.im-ap.im};
   calMode='현장 보정 '+n+'점'+(A===DEF_A?'(방향은 추정)':'');
 }
@@ -402,7 +410,10 @@ function walkMin(m){return Math.max(1,Math.round(m/45))}
 /* ================= 상태 ================= */
 var day=store.get('day',null);if(!day){var dd=new Date();day=(dd.getMonth()===11&&dd.getDate()===6)?'sun':'sat'}
 var prog=store.get('prog',{sat:{},sun:{}}),tk=store.get('tk',{}),gk=store.get('gk',{});
-var me=null,lastFix=null,watchId=null,tapMode=false,zoom=store.get('zoom',2.2);
+var me=null,lastFix=null,lastReading=0,watchId=null,tapMode=false,zoom=store.get('zoom',2.2);
+var tracking=false,followFirst=false,gpsMessage='',pendingJump=null,gpsWasFresh=false;
+var compass=null,orientation=null,compassMessage='방향 센서 꺼짐',sensorSession=0;
+var GPS_STALE=25000,MAX_MAP_ERROR=150,MAX_ROUTE_ERROR=60;
 function plan(){return PLAN[day]}
 function curIdx(){var s=plan();for(var i=0;i<s.length;i++)if(!prog[day][i])return i;return -1}
 function nextIdx(f){var s=plan();for(var i=f+1;i<s.length;i++)if(!prog[day][i])return i;return -1}
@@ -417,12 +428,31 @@ document.getElementById('ms2').innerHTML=mapHTML('mi2');
 function pl(path,col,w,dash,cls){return '<polyline'+(cls?' class="'+cls+'"':'')+' points="'+path.map(function(p){return p.x.toFixed(1)+','+p.y.toFixed(1)}).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>'}
 function tag(p,label,fill,fg,big){var w=label.length*(big?15:11)+(big?26:18),h=big?40:28,y=p.y-h-14;
   return '<g><path d="M'+p.x+' '+(p.y-2)+' l-9 -14 h18 z" fill="'+fill+'"/><rect x="'+(p.x-w/2)+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(h/2)+'" fill="'+fill+'" stroke="#11153a" stroke-width="3"/><text x="'+p.x+'" y="'+(y+h/2+(big?7:5))+'" text-anchor="middle" font-size="'+(big?21:15)+'" font-weight="900" fill="'+fg+'" font-family="Pretendard Variable,Pretendard,sans-serif">'+esc(label)+'</text></g>'}
-function meSVG(){if(!me)return '';var c=me.src==='gps'?'#6fd3ff':'#ffc65c',r=Math.max(12,Math.min(420,me.acc||0));
-  return '<circle cx="'+me.x+'" cy="'+me.y+'" r="'+r+'" fill="'+c+'" fill-opacity=".14" stroke="'+c+'" stroke-opacity=".7" stroke-width="2"/><circle class="pulse" cx="'+me.x+'" cy="'+me.y+'" r="18" fill="'+c+'"/><circle cx="'+me.x+'" cy="'+me.y+'" r="12" fill="'+c+'" stroke="#fff" stroke-width="4"/>'}
+function locationFresh(){return lastFix&&Date.now()-lastFix.t<GPS_STALE}
+function positionForRoute(){return me&&(me.src==='tap'||(tracking&&locationFresh()&&lastFix.acc<=MAX_ROUTE_ERROR))?me:null}
+function meSVG(){
+  if(!me)return '';
+  var live=me.src==='gps'&&tracking&&locationFresh(),color=me.src==='tap'?'#ffc65c':(live?'#1261bd':'#64748b');
+  var radius=me.src==='gps'?lastFix.acc*pxPerM():0;
+  var ring=radius?'<circle r="'+radius.toFixed(1)+'" fill="'+color+'" fill-opacity=".12" stroke="'+color+'" stroke-opacity=".7" stroke-width="2"'+(live?'':' stroke-dasharray="8 6"')+'/>':'';
+  var arrow='';
+  if(compass&&(live||me.confirmed)){
+    var angle=compass.deg*Math.PI/180;
+    var v=cmul(TA,{re:Math.sin(angle),im:-Math.cos(angle)});
+    var mapAngle=Math.atan2(v.re,-v.im)*180/Math.PI;
+    arrow='<g class="facing-arrow" transform="rotate('+mapAngle.toFixed(1)+')"><path d="M0 -77 A77 77 0 0 1 32.5 -69.8 L0 0 L-32.5 -69.8 A77 77 0 0 1 0 -77Z" fill="#1261bd" fill-opacity=".23" stroke="#1261bd" stroke-width="2"/><path d="M0 -61 L12 -31 L0 -38 L-12 -31Z" fill="#1261bd" stroke="#fff" stroke-width="2.5"/></g>';
+  }
+  return '<g class="position-marker" transform="translate('+me.x.toFixed(1)+' '+me.y.toFixed(1)+')">'+ring+arrow+'<circle r="11" fill="'+color+'" stroke="#fff" stroke-width="4"/></g>';
+}
+function appendLocation(svg,base){svg.innerHTML=base+'<g class="live-overlay">'+meSVG()+'</g>'}
+function refreshMarker(){
+  var marker=meSVG();
+  document.querySelectorAll('.live-overlay').forEach(function(el){el.innerHTML=marker});
+}
 function drawNow(){
   var svg=document.querySelector('#mi1 svg'),s=plan(),i=curIdx(),o='',head=document.getElementById('mapHead');
-  if(i<0){svg.innerHTML=meSVG();head.innerHTML='오늘 동선 완료';return}
-  var tg=B[s[i].b],from=me||prevPoint(i);
+  if(i<0){appendLocation(svg,'');head.innerHTML='오늘 동선 완료';return}
+  var tg=B[s[i].b],from=positionForRoute()||prevPoint(i);
   var j=nextIdx(i);
   if(j>=0){var r2=route(tg,B[s[j].b]);o+=pl(r2.path,'#8f80e0',6,'4 14')}
   if(from){var r=route(from,tg);o+=pl(r.path,'#11153a',16)+pl(r.path,'#c8f04a',8,'14 26','route-anim');
@@ -430,14 +460,14 @@ function drawNow(){
   else head.innerHTML='<b>'+esc(tg.code)+'</b> '+esc(tg.name);
   if(j>=0)o+=tag(B[s[j].b],'다음 '+B[s[j].b].code,'#b9a7ff','#11153a',false);
   o+=tag(tg,(i+1)+' · '+tg.code,'#c8f04a','#11153a',true);
-  o+=meSVG();svg.innerHTML=o;
+  appendLocation(svg,o);
 }
 function drawAll(){
   var svg=document.querySelector('#mi2 svg'),s=plan(),ci=curIdx(),o='';
   for(var k=1;k<s.length;k++){var r=route(B[s[k-1].b],B[s[k].b]),st=prog[day][k];o+=pl(r.path,st?'#9aa0c7':(k===ci?'#11153a':'#8f80e0'),st?4:(k===ci?8:6),st?'6 12':(k===ci?null:'2 12'))}
   var seen={};s.forEach(function(st,k){var p=B[st.b],n=seen[st.b]||0;seen[st.b]=n+1;var q={x:p.x+n*36,y:p.y-n*10};
     var c=prog[day][k]?'#c9cbe0':(k===ci?'#c8f04a':'#ffffff');o+=tag(q,String(k+1),c,'#11153a',k===ci)});
-  o+=meSVG();svg.innerHTML=o;
+  appendLocation(svg,o);
 }
 
 /* ================= 금요일 타임라인 ================= */
@@ -487,8 +517,7 @@ function renderNow(){
 }
 function mark(i,v){
   var b=B[plan()[i].b];
-  if(v==='done'&&lastFix&&Date.now()-lastFix.t<30000&&lastFix.acc<=60){calib.push({lat:lastFix.lat,lng:lastFix.lng,mx:b.x,my:b.y});if(calib.length>8)calib.shift();store.set('calib',calib);fit()}
-  if(v==='done'&&(!me||me.src==='tap'))me={x:b.x,y:b.y,acc:0,src:'tap',t:Date.now()};
+  if(v==='done'&&!me)me={x:b.x,y:b.y,src:'tap',t:Date.now(),confirmed:false};
   prog[day][i]=v;store.set('prog',prog);hideBanner();render();
   window.scrollTo({top:0,behavior:'smooth'});var c=curIdx();if(c>=0)setTimeout(function(){centerOn(B[plan()[c].b],'ms1')},200);
 }
@@ -522,49 +551,180 @@ function renderGuide(){
   h+='<div class="g"><h3>A33 아스오라 퀴즈 정답 <i>현장 후기</i></h3><p><b>미나토구</b> 노랑 = 안나 · 파랑 = 리리아 · 핑크 = 에린</p><p><b>세이란</b> 흰 뚝 장발 = 루나 · 검은 뚝 = 렌 · 흰 뚝 단발 = 마요이</p><p class="small">문제가 바뀌었을 수 있어요.</p></div>';
   h+='<div class="g"><h3>여권 스탬프 → 상품권</h3><ul><li>2·3홀 사이 포토존 1곳</li><li>아스트라에 대기존 왼쪽 1곳 · 오른쪽 1곳</li><li>3개 모으면 <b>5A 인포데스크 맨 왼쪽</b>에서 컬쳐랜드 상품권</li></ul></div>';
   h+='<div class="g"><h3>보상 단계 한눈에</h3><ul><li><b>A33</b> 4개 키링 등 · 5개 카드케이스 · 6개 폴딩 카트</li><li><b>A16</b> 필수 4개 원형 가방 · +2개 트롤리</li><li><b>A17</b> 오르골 1인 2개(58,000원) · 일반 옵션당 5개 · 스탬프 룰렛 3종 중 1</li><li><b>A14</b> 시연 → 장패드</li><li><b>D03</b> 다이아 → 시간대 팔찌 → 물약 만들기(의자·가방)</li></ul></div>';
-  h+='<div class="g"><h3>위치 표시에 대해</h3><p>전시홀 안에서는 GPS 오차가 보통 20~50m예요. 파란 점은 "대략 이 근처", 둘레 원이 오차 범위입니다.</p><p>부스에서 <b>도착·완료</b>를 누를 때 GPS가 잡혀 있으면 그 자리를 기준점으로 저장해 점점 정확해져요. GPS가 안 잡히면 <b>지도에 내 위치 찍기</b>를 쓰세요.</p><p class="small">현재 상태: <span id="calTxt"></span></p><div style="margin-top:8px"><button class="btn quiet" id="btnCal">위치 보정 기록 지우기</button></div></div>';
+  h+='<div class="g"><h3>위치·방향 표시</h3><p>파란 점은 GPS 위치, 둘레 원은 추정 오차, 화살표는 휴대폰이 향하는 방향이에요. 회색 점은 마지막 GPS 위치입니다.</p><p>실내에서 점이 크게 빗나가면 <b>지도에서 위치 찍기</b>로 현재 위치를 지정하세요. 입구처럼 지도에서 확실히 짚을 수 있는 곳에서 GPS 오차가 25m 이내일 때 <b>GPS 기준점으로 저장</b>할 수 있어요.</p><p class="small"><span id="calTxt"></span></p><div style="margin-top:8px"><button class="btn quiet" id="btnCal">위치 보정 기록 지우기</button></div></div>';
   h+='<div class="g"><h3>근거</h3><p class="small">시각과 품절 기록은 금요일(12/4) 공식 공지와 디시·루리웹·인벤 현장 후기입니다. 토·일은 수량·운영이 바뀔 수 있어요. 배치도 위치 맞춤은 OSM 건물 윤곽을 쓴 추정값입니다.</p></div>';
   var el=document.getElementById('v-guide');el.innerHTML=h;
   document.getElementById('calTxt').textContent=calMode;
-  document.getElementById('btnCal').onclick=function(){calib=[];store.set('calib',calib);fit();render();alert('위치 보정을 기본값으로 되돌렸어요.')};
+  document.getElementById('btnCal').onclick=function(){calib=[];store.set('mapAnchors',calib);fit();if(me&&me.src==='gps')updateGpsMarker();render();alert('위치 보정을 기본값으로 되돌렸어요.')};
   el.querySelectorAll('.tasks').forEach(function(u){u.onclick=function(e){var li=e.target.closest('li');if(!li)return;gk[li.dataset.g]=!gk[li.dataset.g];store.set('gk',gk);renderGuide()}});
 }
 
 /* ================= 위치 ================= */
+function normalizeHeading(deg){return (deg%360+360)%360}
+function screenAngle(){return Number(screen.orientation&&screen.orientation.angle!=null?screen.orientation.angle:window.orientation)||0}
+function compassBearing(sample){
+  var angle=screenAngle(),rad=Math.PI/180;
+  // BGS WMM2025, 킨텍스 2026-12-05: 자기북보다 진북 기준 방위가 9.03° 작다.
+  var magneticToTrue=-9.03;
+  if(sample.magnetic!=null)return normalizeHeading(sample.magnetic+angle+magneticToTrue);
+  if(sample.beta==null||sample.gamma==null)return normalizeHeading(angle-sample.alpha+magneticToTrue);
+  var a=sample.alpha*rad,b=sample.beta*rad,g=sample.gamma*rad,s=angle*rad;
+  var sa=Math.sin(a),ca=Math.cos(a),sb=Math.sin(b),cb=Math.cos(b),sg=Math.sin(g),cg=Math.cos(g);
+  // 화면 위쪽 벡터를 지면에 투영. 세워 들면 휴대폰 뒷면이 향하는 방향을 쓴다.
+  var east=Math.sin(s)*(ca*cg-sa*sb*sg)-Math.cos(s)*sa*cb;
+  var north=Math.sin(s)*(sa*cg+ca*sb*sg)+Math.cos(s)*ca*cb;
+  var up=-Math.sin(s)*cb*sg+Math.cos(s)*sb;
+  var weight=Math.max(0,Math.min(1,(up-.78)/.18));
+  east=east*(1-weight)-(ca*sg+sa*sb*cg)*weight;
+  north=north*(1-weight)-(sa*sg-ca*sb*cg)*weight;
+  return Math.hypot(east,north)<.15?null:normalizeHeading(Math.atan2(east,north)/rad+magneticToTrue);
+}
+function updateCompass(snap){
+  var deg=orientation?compassBearing(orientation):null;
+  if(deg==null){compass=null;compassMessage='방향 불안정 · 휴대폰을 바로 들어 주세요';refreshMarker();setLoc();return}
+  if(compass&&!snap){var turn=(deg-compass.deg+540)%360-180;deg=normalizeHeading(compass.deg+turn*(Math.abs(turn)>35?.85:.55))}
+  compass={deg:deg};
+  refreshMarker();setLoc();
+}
+function onOrientation(event){
+  if(!tracking||document.hidden)return;
+  if(Number.isFinite(event.webkitCompassHeading)&&event.webkitCompassHeading>=0){
+    if(event.webkitCompassAccuracy<0||event.webkitCompassAccuracy>35){orientation=null;updateCompass(true);return}
+    orientation={magnetic:event.webkitCompassHeading};
+  }else if((event.absolute||event.type==='deviceorientationabsolute')&&Number.isFinite(event.alpha)){
+    orientation={alpha:event.alpha,beta:Number.isFinite(event.beta)?event.beta:null,gamma:Number.isFinite(event.gamma)?event.gamma:null};
+  }else{return}
+  updateCompass(false);
+}
+function startCompass(ask,session){
+  if(!window.DeviceOrientationEvent){compassMessage='이 브라우저에서 방향 센서를 사용할 수 없어요';return}
+  compassMessage='방향 센서 확인 중…';
+  function listen(){
+    if(!tracking||session!==sensorSession)return;
+    window.addEventListener('deviceorientationabsolute',onOrientation);
+    window.addEventListener('deviceorientation',onOrientation);
+    setTimeout(function(){if(tracking&&session===sensorSession&&!compass){compassMessage='방향 신호 없음 · 휴대폰 센서와 브라우저 권한 확인';setLoc()}},3500);
+  }
+  if(ask&&typeof DeviceOrientationEvent.requestPermission==='function'){
+    DeviceOrientationEvent.requestPermission(true).then(function(result){
+      if(session!==sensorSession)return;
+      if(result==='granted')listen();else{compassMessage='방향 권한 거부됨';setLoc()}
+    }).catch(function(){if(session===sensorSession){compassMessage='방향 권한을 확인할 수 없어요';setLoc()}});
+  }else{listen()}
+}
+function rotationChanged(){if(orientation&&tracking)updateCompass(true)}
+if(screen.orientation)screen.orientation.addEventListener('change',rotationChanged);
+else window.addEventListener('orientationchange',rotationChanged);
+
+function inMap(p){return p.x>=0&&p.x<=1600&&p.y>=0&&p.y<=943}
+function updateGpsMarker(){
+  var p=toMap(lastFix.lat,lastFix.lng);
+  me=inMap(p)?{x:p.x,y:p.y,src:'gps'}:null;
+}
+function fixDistance(a,b){return Math.hypot((a.lng-b.lng)*KX,(a.lat-b.lat)*KY)}
+function onGps(position){
+  if(!tracking)return;
+  var c=position.coords,t=position.timestamp||Date.now();
+  if(!Number.isFinite(c.latitude)||!Number.isFinite(c.longitude)||!Number.isFinite(c.accuracy)||c.accuracy<=0||t<=lastReading||Date.now()-t>GPS_STALE)return;
+  lastReading=t;
+  var fix={lat:c.latitude,lng:c.longitude,acc:c.accuracy,t:t};
+  if(fix.acc>MAX_MAP_ERROR){gpsMessage='실내 수신 약함 · 새 오차 약 '+Math.round(fix.acc)+'m';setLoc();return}
+  var previous=locationFresh()?lastFix:null;
+  if(previous){
+    var delta=(fix.t-previous.t)/1000,dist=fixDistance(fix,previous);
+    if(delta<12&&fix.acc>Math.max(30,previous.acc*2)){gpsMessage='정확한 GPS 신호 다시 찾는 중';setLoc();return}
+    if(dist>20+3*delta+(previous.acc+fix.acc)*.6){
+      if(!pendingJump||fix.t-pendingJump.t>12000||fixDistance(fix,pendingJump)>Math.max(15,pendingJump.acc+fix.acc)){
+        pendingJump=fix;gpsMessage='위치 이동 확인 중';setLoc();return;
+      }
+    }else if(dist<Math.max(4,(fix.acc+previous.acc)*.38)){
+      var w=Math.max(.25,Math.min(.9,previous.acc**2/(previous.acc**2+fix.acc**2)));
+      fix.lat=previous.lat+(fix.lat-previous.lat)*w;
+      fix.lng=previous.lng+(fix.lng-previous.lng)*w;
+    }
+  }
+  lastFix=fix;pendingJump=null;gpsMessage='';gpsWasFresh=true;
+  if(!me||me.src==='gps'||!me.confirmed){
+    updateGpsMarker();checkArrive();
+    if(followFirst&&me&&fix.acc<=MAX_ROUTE_ERROR){centerOn(me,'ms1');followFirst=false}
+    drawNow();if(document.getElementById('v-route').classList.contains('on'))drawAll();
+  }
+  setLoc();
+}
+function closestLandmark(){
+  if(!me||me.src!=='gps'||!locationFresh()||lastFix.acc>25)return '';
+  var nearest=null,distance=Infinity;
+  Object.values(B).forEach(function(booth){var d=meters(Math.hypot(me.x-booth.x,me.y-booth.y));if(d<distance){nearest=booth;distance=d}});
+  return distance<=24?' · '+nearest.code+' 부근(추정)':'';
+}
 function setLoc(){
   var dot=document.getElementById('locDot'),tx=document.getElementById('locText');
-  dot.className='ldot'+(me?(me.src==='gps'?' live':' man'):'');
+  var live=tracking&&locationFresh(),manual=me&&me.src==='tap';
+  dot.className='ldot'+(manual?' man':me&&live?' live':'');
+  document.getElementById('btnUseGps').hidden=!(manual&&live&&inMap(toMap(lastFix.lat,lastFix.lng)));
+  document.getElementById('btnAlign').hidden=!(manual&&me.confirmed&&Date.now()-me.t<60000&&live&&lastFix.acc<=25);
+  var facing=compass?['북','북동','동','남동','남','남서','서','북서'][Math.round(compass.deg/45)%8]:null;
+  document.getElementById('bearingText').textContent=compass?'휴대폰 방향 · '+facing+' '+Math.round(compass.deg)%360+'° · 진북 기준':compassMessage;
   if(tapMode){tx.textContent='지도에서 지금 서 있는 곳을 탭하세요.';return}
-  if(!me){tx.textContent=watchId!=null?'GPS 찾는 중… 실내에선 오래 걸리거나 안 잡힐 수 있어요.':'위치 없음 — GPS를 켜거나 지도에 직접 찍어 주세요.';return}
-  tx.textContent=me.src==='gps'?'GPS 위치 · 오차 약 '+Math.round(lastFix.acc)+'m · '+calMode:'직접 찍은 위치(또는 마지막으로 도착한 부스) · '+calMode;
+  if(manual){tx.textContent=me.confirmed?'지도에 찍은 위치 유지':'마지막으로 완료한 부스 · 현재 위치 미확인';return}
+  if(!me){tx.textContent=gpsMessage||(live?'배치도 밖에서 GPS가 잡혔어요':tracking?'GPS 신호 찾는 중 · 실내에서는 지도에서 위치를 찍을 수 있어요':'실시간 위치를 켜거나 지도에서 위치를 찍으세요');return}
+  var age=Math.max(0,Math.floor((Date.now()-lastFix.t)/1000));
+  tx.textContent=(live?'GPS 위치':'마지막 GPS 위치')+' · 오차 약 '+Math.round(lastFix.acc)+'m · '+age+'초 전'+closestLandmark()+' · '+calMode+(gpsMessage?' · '+gpsMessage:'');
 }
-function startGps(){
+function toggleLocation(ask){
   var btn=document.getElementById('btnGps');
-  if(!('geolocation' in navigator)){alert('이 화면에서는 위치를 쓸 수 없어요. 지도에 직접 찍어 주세요.');return}
-  if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null;btn.textContent='📡 GPS 켜기';btn.classList.remove('on');store.set('gps',false);setLoc();return}
-  try{
-   watchId=navigator.geolocation.watchPosition(function(pos){
-     var c=pos.coords;lastFix={lat:c.latitude,lng:c.longitude,acc:c.accuracy,t:Date.now()};
-     var m=toMap(c.latitude,c.longitude),manual=me&&me.src==='tap'&&Date.now()-me.t<180000;
-     if(!manual&&c.accuracy<=150){me={x:m.x,y:m.y,acc:c.accuracy*pxPerM(),src:'gps',t:Date.now()};checkArrive()}
-     render(true);
-   },function(err){
-     document.getElementById('locText').textContent=err.code===1?'위치 권한이 거부됐어요. 브라우저 설정에서 이 사이트 위치를 허용하거나, 지도에 직접 찍어 주세요.':'GPS를 못 잡았어요(실내). 지도에 직접 찍어 주세요.';
-     if(err.code===1){navigator.geolocation.clearWatch(watchId);watchId=null;btn.textContent='📡 GPS 켜기';btn.classList.remove('on')}
-   },{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
-   btn.textContent='📡 GPS 끄기';btn.classList.add('on');store.set('gps',true);setLoc();
-  }catch(e){alert('이 화면에서는 위치를 쓸 수 없어요. 지도에 직접 찍어 주세요.')}
+  tracking=!tracking;sensorSession++;
+  gpsMessage='';
+  if(tracking){
+    startCompass(ask,sensorSession);
+    followFirst=true;
+    if(navigator.geolocation&&window.isSecureContext){
+      watchId=navigator.geolocation.watchPosition(onGps,function(err){
+        if(!tracking)return;
+        gpsMessage=err.code===1?'위치 권한 거부됨 · 사이트 설정에서 위치 허용':'GPS 신호를 다시 찾는 중 · 실내라면 지도에서 위치를 찍으세요';
+        if(err.code===1&&watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+        setLoc();
+      },{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+    }else gpsMessage='이 화면에서는 GPS를 쓸 수 없어요 · 지도에서 위치를 찍으세요';
+  }else{
+    if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}
+    window.removeEventListener('deviceorientationabsolute',onOrientation);
+    window.removeEventListener('deviceorientation',onOrientation);
+    orientation=null;compass=null;compassMessage='방향 센서 꺼짐';pendingJump=null;
+    hideBanner();bannerFor=-1;gpsWasFresh=false;
+  }
+  btn.textContent=tracking?'실시간 추적 끄기':'실시간 위치·방향 시작';
+  btn.classList.toggle('on',tracking);btn.setAttribute('aria-pressed',String(tracking));
+  store.set('gps',tracking);drawNow();drawAll();setLoc();
 }
-document.getElementById('btnGps').onclick=startGps;
-document.getElementById('btnTap').onclick=function(){tapMode=!tapMode;this.classList.toggle('on',tapMode);this.textContent=tapMode?'✕ 찍기 취소':'👆 지도에 내 위치 찍기';setLoc();if(tapMode)document.getElementById('ms1').scrollIntoView({behavior:'smooth',block:'center'})};
+document.getElementById('btnGps').onclick=function(){toggleLocation(true)};
+function setTap(on){
+  var button=document.getElementById('btnTap');tapMode=on;
+  button.classList.toggle('on',on);button.textContent=on?'찍기 취소':'지도에서 위치 찍기';
+  button.setAttribute('aria-pressed',String(on));setLoc();
+}
+document.getElementById('btnTap').onclick=function(){setTap(!tapMode);if(tapMode)document.getElementById('ms1').scrollIntoView({behavior:'smooth',block:'center'})};
 document.getElementById('mi1').addEventListener('click',function(e){
   if(!tapMode)return;var r=e.currentTarget.getBoundingClientRect();
-  me={x:(e.clientX-r.left)/r.width*1600,y:(e.clientY-r.top)/r.height*943,acc:0,src:'tap',t:Date.now()};
-  tapMode=false;var b=document.getElementById('btnTap');b.classList.remove('on');b.textContent='👆 지도에 내 위치 찍기';checkArrive();render();
+  me={x:(e.clientX-r.left)/r.width*1600,y:(e.clientY-r.top)/r.height*943,src:'tap',t:Date.now(),confirmed:true};
+  setTap(false);checkArrive();render();
 });
+document.getElementById('btnUseGps').onclick=function(){
+  if(!tracking||!locationFresh())return;
+  updateGpsMarker();checkArrive();render();if(me)centerOn(me,'ms1');
+};
+document.getElementById('btnAlign').onclick=function(){
+  if(!me||me.src!=='tap'||!me.confirmed||Date.now()-me.t>=60000||!tracking||!locationFresh()||lastFix.acc>25)return;
+  calib=calib.filter(function(anchor){return fixDistance(anchor,lastFix)>18});
+  calib.push({lat:lastFix.lat,lng:lastFix.lng,mx:me.x,my:me.y});
+  calib=calib.slice(-8);store.set('mapAnchors',calib);fit();
+  updateGpsMarker();checkArrive();render();if(me)centerOn(me,'ms1');
+};
 var bannerFor=-1;
-function checkArrive(){var i=curIdx();if(i<0||!me)return;var b=B[plan()[i].b],m=meters(Math.hypot(me.x-b.x,me.y-b.y)),lim=me.src==='gps'?Math.max(25,Math.min(60,lastFix?lastFix.acc:30)):20;
-  if(m<=lim&&bannerFor!==i){bannerFor=i;document.getElementById('arriveText').textContent='📍 '+b.code+' '+b.name+' 근처예요 (약 '+Math.round(m)+'m)';document.getElementById('arriveBanner').classList.add('show')}}
+function checkArrive(){var i=curIdx(),p=positionForRoute();if(i<0||!p||(p.src==='gps'&&(!tracking||lastFix.acc>30))){hideBanner();bannerFor=-1;return}
+  var b=B[plan()[i].b],m=meters(Math.hypot(p.x-b.x,p.y-b.y));
+  if(m>25){hideBanner();bannerFor=-1;return}
+  if(bannerFor!==i){bannerFor=i;document.getElementById('arriveText').textContent='📍 '+b.code+' '+b.name+' 근처예요 (약 '+Math.round(m)+'m)';document.getElementById('arriveBanner').classList.add('show')}}
 function hideBanner(){document.getElementById('arriveBanner').classList.remove('show')}
 document.getElementById('arriveYes').onclick=function(){var i=curIdx();if(i>=0)mark(i,'done')};
 
@@ -589,9 +749,16 @@ function render(light){renderProg();renderNow();drawNow();setLoc();
   if(!light&&document.getElementById('v-guide').classList.contains('on'))renderGuide()}
 function tick(){var d=new Date();document.getElementById('clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes())}
 setInterval(function(){tick();renderNow()},30000);tick();
+setInterval(function(){
+  if(tracking||me)setLoc();
+  var fresh=!!(tracking&&locationFresh());
+  if(gpsWasFresh&&!fresh){checkArrive();drawNow();refreshMarker()}
+  gpsWasFresh=fresh;
+},1000);
+document.addEventListener('visibilitychange',function(){if(tracking&&document.hidden){orientation=null;compass=null;compassMessage='방향 센서 확인 중…';refreshMarker()}});
 renderGuide();setDay(day);
-setTimeout(function(){var c=curIdx();centerOn(c>=0?B[plan()[c].b]:B.ENT,'ms1')},300);
-if(store.get('gps',false))startGps();
+setTimeout(function(){var c=curIdx();centerOn(positionForRoute()||(c>=0?B[plan()[c].b]:B.ENT),'ms1')},300);
+if(store.get('gps',false))toggleLocation(false);
 /* 오프라인: 한 번 열면 인터넷 없이도 열림 */
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 })();
